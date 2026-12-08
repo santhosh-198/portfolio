@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santhosh Ravula Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a data engineer's personal site, calm and exact
+   IDEA a survey map: his career is a surveyed route, each job a station, the next role the unbuilt last leg
+   PICTURE full-width map band: contour lines, magenta route through six stations to a dashed "next stop"
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e; night #0d1c24
+   TYPE Overpass 800 for display, Overpass 400/600 for text
+   LAYOUT nav, title across the top, map beneath; then legend-style sections with hanging dates; phone: route turns vertical */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#122630);--ink:light-dark(#13242e,#e6f0f2);--soft:light-dark(#3d5361,#a9bec6);--brown:light-dark(#a8551b,#d9925a);--route:light-dark(#d6127e,#ff5aa8);--line:light-dark(#d9d6c4,#24414d);--dot:light-dark(#ffffff,#0d1c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:16.5px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sea) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--brown) 30%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--route);outline:none}
+.hero{background:var(--sea);padding-bottom:0}
+.hero h1{font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.hero .role{font-size:clamp(19px,2.2vw,24px);font-weight:600;margin:10px 0 0;color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.id{display:flex;align-items:center;gap:24px}
+.pic{width:clamp(104px,13vw,150px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--dot);box-shadow:0 0 0 3px var(--route);flex:none}
+.top p.lead{margin:0;max-width:52ch;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--route);border-color:var(--route);color:#fff}
+.btn:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.map{position:relative;height:400px;margin-top:28px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map text{font-family:Overpass,system-ui,sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.sec h2{font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.sec .sub{color:var(--soft);margin:0 0 32px;max-width:62ch}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--soft)}
+.jobs{border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job .when{font-weight:600;white-space:nowrap}
+.job .where{color:var(--soft);font-size:15px}
+.job h3{margin:0;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.job .org{margin:2px 0 10px;font-weight:600;color:var(--brown)}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin:6px 0;max-width:72ch}
+.job li::marker{color:var(--route)}
+.now{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--route);border:1.5px solid var(--route);border-radius:99px;padding:1px 9px;vertical-align:middle}
+.alt{background:color-mix(in srgb,var(--sea) 45%,var(--land))}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.proj{border-top:6px solid var(--route);padding-top:18px}
+.proj h3{margin:0 0 6px;font-size:23px;line-height:1.2;font-weight:800}
+.proj .stack{color:var(--brown);font-weight:600;font-size:15px;margin:0 0 12px}
+.proj ul{margin:0;padding-left:1.1em}.proj li{margin:6px 0}
+.proj li::marker{color:var(--route)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px 40px}
+.skill h3{margin:0 0 10px;font-size:17px;font-weight:800;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14.5px;padding:3px 11px;border-radius:4px;background:var(--dot);border:1px solid var(--line)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.edu h3{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+.edu .org{margin:4px 0 2px;font-weight:600;color:var(--brown)}
+.edu .when{color:var(--soft);margin:0 0 12px}
+.edu p.c{margin:0;font-size:15.5px}
+.certs{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:15.5px}
+footer{background:var(--sea)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.contact .mail{font-weight:800;font-size:clamp(22px,3.2vw,38px);letter-spacing:-.02em;overflow-wrap:anywhere;margin:6px 0 0}
+.contact p{margin:0}
+.small{margin-top:40px;font-size:14px;color:var(--soft)}
+#copied{color:var(--route);font-weight:600;min-height:1.6em;margin-top:8px}
+@media(max-width:480px){.id{flex-direction:column;align-items:flex-start;gap:16px}}
+@media(max-width:760px){.top,.about,.projects,.edu,.contact{grid-template-columns:minmax(0,1fr)}.map{height:540px}.job{grid-template-columns:minmax(0,1fr)}.facts li{grid-template-columns:7.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw{animation:none!important;stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Santhosh Ravula</b>
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<div class="top">
+<div class="id"><img class="pic" src="photo.jpg" alt="Santhosh Ravula" width="240" height="240"><div>
+<h1>Santhosh Ravula</h1>
+<p class="role">Data Engineer building reliable pipelines with Python, SQL and AWS</p>
+</div></div>
+<div>
+<p class="lead">I turn messy, multi-source data into clean datasets teams can trust: ETL pipelines at Wells Fargo, backend APIs for an AI startup, and data quality work in manufacturing. Based in Fairborn, Ohio, and open to relocation.</p>
+<div class="cta"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="#experience">See my experience</a></div>
+</div>
+</div>
+<div class="map" id="map" role="img" aria-label="Career route: B.Tech in 2019, Nexova internship 2022, M.S. at Wright State 2023, Wells Fargo 2025, Authentifi AI 2026, Quality Analyst at Jabil 2026, next stop Data Engineer"><svg id="mapsvg"></svg></div>
+</div></header>
+
+<section class="band sec" id="about"><div class="wrap about">
+<div>
+<h2>About me</h2>
+<p>I'm a data engineer with 2+ years of hands-on experience, including a one-year software engineering internship. I build ETL pipelines, data-ingestion workflows and backend data services, and I care about the unglamorous part: making sure the data is correct before anyone builds on it.</p>
+<p>At Wells Fargo I engineered pipelines that ingest, transform and validate financial data, and tuned SQL that slowed down APIs. Today I build backend services for an AI trust-scoring platform at Authentifi AI and reconcile production data as a Quality Analyst at Jabil. I hold an M.S. in Computer Science from Wright State University.</p>
+</div>
+<ul class="facts">
+<li><span>Looking for</span>Full-time Data Engineer or Backend Engineer roles</li>
+<li><span>Work style</span>On-site, hybrid or remote</li>
+<li><span>Location</span>Fairborn, Ohio, open to relocation</li>
+<li><span>Core stack</span>Python, SQL, PostgreSQL, AWS, Docker</li>
+<li><span>Education</span>M.S. Computer Science, Wright State, 2025</li>
+</ul>
+</div></section>
+
+<section class="band sec alt" id="experience"><div class="wrap">
+<h2>Experience</h2>
+<p class="sub">Most recent first. Two current roles: a full-time position and a part-time startup contract.</p>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band sec" id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Things I built to go deeper on pipelines, APIs and retrieval-augmented generation.</p>
+<div class="projects" id="projlist"></div>
+</div></section>
+
+<section class="band sec alt" id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="sub">Grouped by how I use them on the job.</p>
+<div class="skills" id="skilllist"></div>
+</div></section>
+
+<section class="band sec" id="education"><div class="wrap">
+<h2>Education</h2>
+<p class="sub">Computer science at both levels, with coursework weighted toward data and distributed systems.</p>
+<div class="edu">
+<div><h3>Master of Science in Computer Science</h3><p class="org">Wright State University, Dayton, OH</p><p class="when">August 2023 to December 2025</p><p class="c">Coursework: Distributed Computing, Machine Learning, Parallel Programming for Many-Core GPUs, Algorithm Design and Analysis, Advanced Computer Networks</p></div>
+<div><h3>Bachelor of Technology in Computer Science and Engineering</h3><p class="org">TKR College of Engineering and Technology, Hyderabad</p><p class="when">2019 to 2023</p><p class="c">Coursework: Database Management Systems, Data Warehousing and Data Mining, Data Structures, Python Programming, Probability and Statistics</p></div>
+</div>
+<p class="certs">Certifications: Introduction to Software Engineering, IBM/Coursera (2025). JavaScript, Python, CSS and Bootstrap, Udemy (2025).</p>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<div class="contact">
+<div>
+<h2 class="sec" style="font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0">Let's talk about your data team</h2>
+<p class="mail"><a href="mailto:santhoshravula784@gmail.com">santhoshravula784@gmail.com</a></p>
+</div>
+<div>
+<p>Fairborn, Ohio. Open to relocation and remote roles.</p>
+<div class="cta"><button class="btn main" id="copy" type="button">Copy email address</button><a class="btn" href="mailto:santhoshravula784@gmail.com">Write an email</a></div>
+<div id="copied" aria-live="polite"></div>
+</div>
+</div>
+<p class="small">© 2026 Santhosh Ravula</p>
+</div></footer>
+
+<script>
+{
+const jobs=[
+{r:"Quality Analyst",o:"Pro-Tech Staffing Services, client Jabil",w:"Sep 2026 to now",l:"Florence, KY",now:1,b:[
+"Reconcile production and inspection records across computerized manufacturing and quality systems to catch data discrepancies, and document root causes so quality reporting stays accurate.",
+"Analyze production and inspection data to surface recurring defects, process deviations and trends, leading root-cause analysis that informs corrective actions.",
+"Build dashboards and recurring reports tracking quality KPIs, error rates and productivity.",
+"Write test cases and acceptance criteria from business and system requirements, and support user acceptance testing by logging defects and verifying fixes."]},
+{r:"Backend Software Engineer",o:"Authentifi AI, part-time contract",w:"Jul 2026 to now",l:"Remote",now:1,b:[
+"Develop backend services and API infrastructure for the company's AI trust-scoring platform in Next.js 15, TypeScript and React, porting the trust score engine to a Next.js API route.",
+"Implemented persistence of captured citation sources to Teable, keeping research source references available across sessions.",
+"Diagnosed a release issue where production deployed from an outdated branch, then restored the approved landing page through a reviewed change validated in a Vercel preview.",
+"Ran TypeScript type-checks that surfaced 15 errors skipped by the production build, and lead file-by-file analysis of dashboard regressions without overwriting backend work."]},
+{r:"Software Engineer",o:"Wells Fargo",w:"Jun 2025 to Jul 2026",l:"Dayton, OH",b:[
+"Replaced recurring manual data preparation by engineering ETL pipelines that ingest, transform and validate structured financial data from multiple sources.",
+"Designed and deployed backend data services and REST APIs in Python and FastAPI serving high-volume financial and transaction datasets.",
+"Diagnosed slow database operations and tuned SQL queries, data models and indexes, improving query performance and API response times.",
+"Built RAG pipelines connecting internal data sources to OpenAI services for decision-support and fraud-detection workflows.",
+"Deployed and monitored services on AWS (EC2, Lambda, SageMaker, CloudWatch) and standardized releases with Docker and GitHub Actions."]},
+{r:"Software Engineer Intern",o:"Nexova",w:"Aug 2022 to Jul 2023",l:"Hyderabad, India",b:[
+"Built data-ingestion workflows that transform and validate incoming records before application processing.",
+"Designed and optimized PostgreSQL and MySQL schemas for SaaS application requirements.",
+"Resolved database performance issues through SQL query tuning, indexing and refactoring.",
+"Developed REST APIs and Python/Django services for SaaS product workflows."]}];
+const projs=[
+{n:"Credit Card Fraud Detection Platform",s:"Python, FastAPI, PostgreSQL, Docker, AWS EC2",b:[
+"Built transaction-ingestion and processing pipelines that feed downstream fraud analysis.",
+"Exposed real-time and batch fraud-detection endpoints through a FastAPI backend.",
+"Containerized with Docker, deployed on AWS EC2 and tuned for low-latency analytics."]},
+{n:"AI Task Planner, a RAG workflow platform",s:"Python, FastAPI, OpenAI API, LangChain, PostgreSQL",b:[
+"Integrated structured and unstructured data sources into a modular FastAPI backend for scheduling and recommendations.",
+"Implemented RAG-based recommendations with LangChain and OpenAI on data stored in PostgreSQL.",
+"Added evaluation and feedback steps to review output quality."]}];
+const skills=[
+["Languages",["Python","SQL","Java","TypeScript","JavaScript"]],
+["Data engineering",["ETL pipelines","Data ingestion","Data transformation","Data validation","Data quality","Batch and real-time processing"]],
+["Databases",["PostgreSQL","MySQL","MongoDB","Teable","Data modeling","Schema design","Query optimization","Indexing"]],
+["Cloud and DevOps",["AWS S3","Lambda","EC2","SageMaker","CloudWatch","Docker","GitHub Actions","Linux"]],
+["Backend and APIs",["FastAPI","Django","Flask","Next.js API routes","REST APIs","Microservices"]],
+["AI and quality",["RAG","OpenAI API","LangChain","KPI dashboards","Root-cause analysis","Test cases and UAT"]]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<article class="job"><div><div class="when">${esc(j.w)}</div><div class="where">${esc(j.l)}</div></div><div><h3>${esc(j.r)}${j.now?'<span class="now">Current</span>':''}</h3><p class="org">${esc(j.o)}</p><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
+document.getElementById("projlist").innerHTML=projs.map(p=>`<article class="proj"><h3>${esc(p.n)}</h3><p class="stack">${esc(p.s)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+document.getElementById("skilllist").innerHTML=skills.map(([h,l])=>`<div class="skill"><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+
+const stops=[
+{y:"2019",a:"B.Tech, CSE",b:"TKR College"},
+{y:"2022",a:"Intern",b:"Nexova"},
+{y:"2023",a:"M.S. Computer Science",b:"Wright State"},
+{y:"2025",a:"Software Engineer",b:"Wells Fargo"},
+{y:"2026",a:"Backend Engineer",b:"Authentifi AI"},
+{y:"2026",a:"Quality Analyst",b:"Jabil"},
+{y:"Next",a:"Data Engineer",b:"Your team",next:1}];
+const box=document.getElementById("map"),s=document.getElementById("mapsvg");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draw=()=>{
+const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;seed=7;
+const vert=W<620;let g="";
+for(let i=0;i<11;i++){
+let d="";const base=H*(i+.5)/11,amp=10+rnd()*22,f=1+rnd()*2,ph=rnd()*6;
+for(let x=-10;x<=W+10;x+=12){const yy=base+Math.sin(x/W*Math.PI*f+ph)*amp+Math.sin(x/90+ph)*4;d+=(x<0?"M":"L")+x.toFixed(1)+","+yy.toFixed(1)}
+g+=`<path d="${d}" fill="none" stroke="var(--brown)" stroke-opacity="${i%4==0?.45:.22}" stroke-width="${i%4==0?1.6:1}"/>`}
+const n=stops.length,pts=stops.map((p,i)=>{
+if(vert){const top=40,bot=H-40,y=top+(bot-top)*i/(n-1);return{x:44+Math.sin(i*1.3)*14,y}}
+const l=70,r=W-90,x=l+(r-l)*i/(n-1);return{x,y:H*.52+Math.sin(i*1.1)*H*.13}});
+const curve=a=>a.map((p,i)=>{if(!i)return`M${p.x},${p.y}`;const q=a[i-1];return vert?`C${q.x},${(q.y+p.y)/2} ${p.x},${(q.y+p.y)/2} ${p.x},${p.y}`:`C${(q.x+p.x)/2},${q.y} ${(q.x+p.x)/2},${p.y} ${p.x},${p.y}`}).join(" ");
+const main=pts.slice(0,n-1),last=pts.slice(n-2);
+g+=`<path d="${curve(main)}" fill="none" stroke="var(--route)" stroke-opacity=".18" stroke-width="16" stroke-linecap="round"/>`;
+g+=`<path class="draw" pathLength="1" d="${curve(main)}" fill="none" stroke="var(--route)" stroke-width="6" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s ease-out .2s forwards"/>`;
+g+=`<path d="${curve(last)}" fill="none" stroke="var(--route)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+pts.forEach((p,i)=>{const st=stops[i];
+g+=st.next?`<circle cx="${p.x}" cy="${p.y}" r="13" fill="var(--sea)" stroke="var(--route)" stroke-width="4"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--route)"/>`:`<circle cx="${p.x}" cy="${p.y}" r="10" fill="var(--dot)" stroke="var(--ink)" stroke-width="3.5"/>`;
+let tx,ty,anc;
+if(vert){tx=p.x+30;ty=p.y-6;anc="start"}else{const up=i%2==0;tx=p.x;ty=up?p.y-58:p.y+40;anc=i==0?"start":i==n-1?"end":"middle";if(i==0)tx=p.x-14;if(i==n-1)tx=p.x+20}
+const sz=W<900&&!vert?13.5:15;
+g+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="13" font-weight="600" fill="var(--brown)">${esc(st.y)}</text>`;
+g+=`<text x="${tx}" y="${ty+18}" text-anchor="${anc}" font-size="${sz}" font-weight="800" fill="${st.next?"var(--route)":"var(--ink)"}">${esc(st.a)}</text>`;
+g+=`<text x="${tx}" y="${ty+36}" text-anchor="${anc}" font-size="${sz-1}" fill="var(--soft)">${esc(st.b)}</text>`});
+s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+s.innerHTML=`<style>@keyframes dr{to{stroke-dashoffset:0}}</style>`+g};
+const ro=new ResizeObserver(draw);ro.observe(box);draw();
+
+const btn=document.getElementById("copy"),msg=document.getElementById("copied");
+btn.addEventListener("click",()=>{const e="santhoshravula784@gmail.com";
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(()=>{msg.textContent="Email address copied."},()=>{msg.textContent="Copy didn't work here. The address is "+e})}else{msg.textContent="Copy isn't available here. The address is "+e}});
+}
+</script>
+</body>
+</html>
